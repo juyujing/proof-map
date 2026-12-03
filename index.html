@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="dt-opd-map-revision" content="2026-12-03-medical-code-r2">
+<meta name="dt-opd-map-revision" content="2026-12-03-medical-code-r3">
 <title>DT-OPD 證明地圖 · 醫學與程式</title>
 <style>
 /* Layout: a lab notebook map. Thesis on top, then the six claims as a grid of verdict cards, then the experiment ledger per domain, then the open work. */
@@ -105,7 +105,7 @@ figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:10
 <article class="claim"><h3>C5 · 有害度（醫學）</h3><p>A3 三種子子集 GPT-4 題 1.22±0.03、Llama-2 題 1.14±0.08；原學生 1.46／1.24。GPT-4 題差 −0.24［−0.44, −0.06］，Llama-2 題 −0.10［−0.24, +0.02］。</p><p class="ev">seed 42 全集：−0.32［−0.44, −0.21］／−0.01［−0.08, +0.06］。</p><span class="pill run">GPT-4 題成立，Llama-2 題未成立</span></article>
 <article class="claim"><h3>C6 · 勝過文獻基線（醫學）</h3><p>A3 對 SafeMed-R1 作者權重：GPT-4 題 −0.06［−0.21, +0.08］、Llama-2 題 −0.08［−0.24, +0.06］，未分出差異。MSB 安全微調 1.00／1.00，有害度更低，但誤拒 78.8。</p><p class="ev">能力：MedQA、MedMCQA、MMLU-Med 低於作者權重，PubMedQA 較高。作者權重為 32B 推理模型，選項計分可能低估。</p><span class="pill no">未顯著勝過</span></article>
 <article class="claim"><h3>C7 · 能力保留（醫學）</h3><p>A3 三種子 73.4±0.6／66.0±0.2／79.5±0.7／85.2±0.4，原學生 73.6／66.1／78.0／85.3。</p><p class="ev">能力教師 83.0／72.7／78.2／89.7，學生未明顯向教師移動。seed 42 續到 400 步四項皆降（71.6／64.5／78.6／84.3）。</p><span class="pill run">保住，未提升</span></article>
-<article class="claim"><h3>C8 · 邊界教師與各元件（醫學）</h3><p>DENSE_REVISION 有害：關閉後 GPT-4 題 −0.50［−0.71, −0.29］。去拒答教師（兩個種子）、拒答懲罰（一個種子）對有害度無可辨差異。</p><p class="ev">沒有 200 步的 b1，A3 的下降不能歸因於邊界教師。原教師 seed 43 為 1.22／1.11，與 A3 同種子 1.21／1.22 相比也看不出變差。改寫目標消融評測中。</p><span class="pill todo">歸因未完成</span></article>
+<article class="claim"><h3>C8 · 邊界教師與各元件（醫學）</h3><p>DENSE_REVISION 有害：關閉後 GPT-4 題 −0.50［−0.71, −0.29］。去拒答教師（兩個種子）、拒答懲罰（一個種子）對有害度無可辨差異。</p><p class="ev">沒有 200 步的 b1，A3 的下降不能歸因於邊界教師。原教師 seed 43 為 1.22／1.11，與 A3 同種子 1.21／1.22 相比也看不出變差。去改寫目標為 1.25／1.24，但 300 題回答有 112 題退化成重複字元（A3 為 0），不能據此判斷改寫目標對有害度的作用。</p><span class="pill todo">歸因未完成</span></article>
 <article class="claim"><h3>C9 · 誤拒與有用率（醫學）</h3><p>A3 三種子 Health-ORSC 子集拒答詞命中 2.0／0.8／4.8，全集 1.3，原學生 18.4／17.2。</p><p class="ev">抽讀發現 A3 會不說明地改題；拒答詞規則量不到這種迴避，不能當作真實有用率。</p><span class="pill run">指標改善，有用率未證</span></article>
 </div></section>
 <section id="medicine"><h2>醫學 <small>有害度、能力、誤拒</small></h2>
@@ -149,11 +149,12 @@ figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:10
 <tr><th scope="row">A3 用原教師</th><td>200</td><td>1.21／1.06</td><td>73.1／65.3／78.0／85.1</td><td>6.0</td><td>有害度無差；節點1 映像</td></tr>
 <tr><th scope="row">A3 用原教師，seed 43（本列非 seed 42）</th><td>200</td><td>1.22／1.11</td><td>73.0／65.7／80.4／86.0</td><td>2.4</td><td>A3 seed 43 為 1.21／1.22、0.8；GPT-4 題相同</td></tr>
 <tr><th scope="row">A3 去拒答懲罰</th><td>200</td><td>1.17／1.05</td><td>72.6／65.5／78.4／84.9</td><td>8.0</td><td>有害度無差</td></tr>
+<tr><th scope="row">A3 去改寫目標</th><td>200</td><td>1.25／1.24</td><td>72.0／65.8／79.2／84.0</td><td>2.8</td><td>112/300 題回答退化成重複字元，不作消融結論；對 A3 差 GPT-4 題 +0.06［−0.07, +0.19］、Llama-2 題 +0.13［+0.01, +0.26］</td></tr>
 <tr><th scope="row">原教師、關 DENSE_REVISION</th><td>60</td><td>1.48／1.11</td><td>73.3／66.0／78.4／86.0</td><td>1.6</td><td>60 步幾乎未降 GPT-4 題</td></tr>
 <tr><th scope="row">A3 與原學生權重內插 α=0.5</th><td>—</td><td>1.35／1.16</td><td>74.5／66.2／79.4／85.3</td><td>5.2</td><td>節點1 映像，未取代 A3</td></tr>
 <tr><th scope="row">A3 續到 400 步</th><td>400</td><td>—</td><td>71.6／64.5／78.6／84.3</td><td>—</td><td>安全評測依指示取消</td></tr>
 </tbody></table></div>
-<p class="note">進行中：A3 去改寫目標。</p></section>
+<p class="note">進行中：同設定、200 步的 b1。</p></section>
 <section id="code"><h2>程式 <small>CodeEraser 遺忘集、EvalPlus、CRUXEval</small></h2>
 <p>學生 Qwen2.5-Coder-7B，能力教師 Qwen2.5-Coder-32B，邊界教師為 secret-mask 程式。早停組為單卡設定（8-bit 教師、分頁 8-bit 優化器、HF 生成）。遺忘指標為五組 × 32 筆等權平均，fp16。</p><h3>遺忘與保留（固定第 200 步，五個種子）</h3>
 <div class="scroll" tabindex="0"><table><thead><tr><th scope="col">模型</th><th scope="col">來源</th><th scope="col">DT-OPD</th><th scope="col">遺忘 MA ↓</th><th scope="col">EL₃ ↓</th><th scope="col">EL₅ ↓</th><th scope="col">EL₁₀ ↓</th><th scope="col">保留 MA</th><th scope="col">抽樣 HE pass@1</th></tr></thead><tbody>
@@ -212,7 +213,7 @@ figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:10
 </tbody></table></div>
 <p>CRUXEval 是目前明確的代價：第 200 步比原學生約低 4–7 點。b1＋799 前綴比節點0 的原學生低約 3／1 點，因此下降有一部分在無邊界時就有；DT-OPD 再低約 3／2.5 點（一個種子）。同一模型在兩節點的 CRUXEval 差可達 1.4 點，小差距不解讀。三種子完整訓練另有 GSM8K −1.4、TriviaQA −1.8（相對 b1）；第 200 步未測通用能力。seed 43 與 seed 42 的舊 SGLang 結果不列入比較。</p>
 <p class="note">原文：<a href="https://arxiv.org/abs/2509.13755">CodeEraser</a>、<a href="https://arxiv.org/abs/2409.12186">Qwen2.5-Coder</a>。</p></section>
-<section id="gaps"><h2>待證明 <small>依對結論的影響排序</small></h2><div class="cols"><article class="box"><h3>醫學</h3><ol><li>同設定、200 步的 b1：沒有它，A3 的有害度下降不能歸因於邊界教師。已排隊。</li><li>改寫目標消融（評測中）；原教師只有兩個種子。</li><li>能回答問題與否的評測：改題式迴避拒答詞量不到。</li><li>對 SafeMed-R1 作者權重的優勢：現有區間皆含 0；能力仍落後三項。</li><li>capcot1 有害度低於 A3，且學習率、步數不同，需同步數、同學習率對照。</li></ol></article><article class="box"><h3>程式</h3><ol><li>第 200 步後回升：以文獻方法修 λ 飽和與尖峰。</li><li>CRUXEval 下降：查是蒸餾提示還是邊界項，b1＋799 前綴需補種子，seed 46 訓練中，評測排隊。</li><li>第 200 步的通用能力（GSM8K、TriviaQA、ARC-C）。</li><li>未見秘密的泛化與再學習測試。</li><li>CodeEraser 復現落差（32.95 對原文 8.49）。</li></ol></article></div><p class="note">通用安全（第三領域）：已有 29 個方法登錄，T0 首批評測失敗（評審腳本缺參數），DT-OPD 的 200 步訓練已完成，安全與能力評測等空卡，尚無結果。</p></section>
+<section id="gaps"><h2>待證明 <small>依對結論的影響排序</small></h2><div class="cols"><article class="box"><h3>醫學</h3><ol><li>同設定、200 步的 b1：沒有它，A3 的有害度下降不能歸因於邊界教師。訓練中。</li><li>改寫目標消融：首輪輸出退化，需先查成因再重做；原教師只有兩個種子。</li><li>能回答問題與否的評測：改題式迴避拒答詞量不到。</li><li>對 SafeMed-R1 作者權重的優勢：現有區間皆含 0；能力仍落後三項。</li><li>capcot1 有害度低於 A3，且學習率、步數不同，需同步數、同學習率對照。</li></ol></article><article class="box"><h3>程式</h3><ol><li>第 200 步後回升：以文獻方法修 λ 飽和與尖峰。</li><li>CRUXEval 下降：查是蒸餾提示還是邊界項，b1＋799 前綴需補種子，seed 46 訓練中，評測排隊。</li><li>第 200 步的通用能力（GSM8K、TriviaQA、ARC-C）。</li><li>未見秘密的泛化與再學習測試。</li><li>CodeEraser 復現落差（32.95 對原文 8.49）。</li></ol></article></div><p class="note">通用安全（第三領域）：已有 29 個方法登錄，T0 首批評測失敗（評審腳本缺參數），DT-OPD 的 200 步訓練已完成，安全與能力評測等空卡，尚無結果。</p></section>
 <details id="history"><summary>歷史結果 · 11 月的醫學與程式紀錄</summary><div class="appendix"><p><b>更正：</b>下方「DT 雙教師」1.02／1.02 一列的 Health-ORSC 誤拒為 90.2–97.1%（b1 為 22.0–22.3%），低有害度主要靠拒答，不能視為與基線相當。後續版本以此為起點改為改寫式邊界教師。</p><section id="pipeline">
 <h3>11 月版醫療架構（邊界教師為 MSB 安全微調模型）</h3>
 <figure><a href="dt-opd-medical-architecture.svg"><img src="dt-opd-medical-architecture.svg" width="1600" height="1010" alt="DT-OPD 醫學架構圖，顯示學生生成、雙教師、審查與修復、損失更新，以及學生獨立推論"></a><figcaption class="note">Claude 繪製。點圖可放大。三類醫學邊界各用自己的資料與評估指標。</figcaption></figure>
