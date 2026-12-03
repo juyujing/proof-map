@@ -3,16 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="dt-opd-map-revision" content="2026-11-26">
-<title>DT-OPD 证明地图</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<meta name="dt-opd-map-revision" content="2026-12-03-medical-code-r2">
+<title>DT-OPD 证明地图 · 医学与代码</title>
 <style>
 /* Layout: a lab notebook map. Thesis on top, then the six claims as a grid of verdict cards, then the experiment ledger per domain, then the open work. */
 :root{
   --bg:#f6f7f5; --panel:#ffffff; --ink:#1b2321; --muted:#5b6763; --line:#d9dfdc;
   --accent:#1f6f62; --accent-soft:#e2efec;
   --ok:#2e7d4f; --ok-bg:#e3f2e8; --run:#8a6d00; --run-bg:#fbf1cf; --no:#a63a2c; --no-bg:#f8e1dd; --todo:#4f5d73; --todo-bg:#e6eaf1; --void:#6d6d6d; --void-bg:#ececec;
-  --display:"Space Grotesk","Noto Sans SC",system-ui,sans-serif; --body:"Noto Sans SC",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --display:system-ui,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif; --body:system-ui,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif; --mono:ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#121816; --panel:#19211f; --ink:#e4ebe8; --muted:#9aa8a3; --line:#2c3633; --accent:#5fbfae; --accent-soft:#1d3531;
@@ -85,32 +84,198 @@ a:focus-visible,.scroll:focus-visible{outline:2px solid var(--accent);outline-of
 tbody th{font-size:inherit;color:var(--ink);background:transparent}
 tbody td{font-variant-numeric:tabular-nums}
 @media(max-width:480px){.wrap,main{gap:28px}.wrap{padding-top:24px}.box,.claim{padding:14px}}
+figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}figcaption{margin-top:8px}details>summary{cursor:pointer;font-weight:700;color:var(--accent)}.appendix{display:grid;gap:32px;margin-top:24px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <span class="eyebrow">Dual-Teacher OPD · <time datetime="2026-11-26">2026-11-26</time></span>
-  <h1>DT-OPD 证明地图</h1>
-  <p class="thesis">DT-OPD 是能力与行为边界的对齐研究。学生在自身生成的回答上向能力教师学习新能力，由边界教师识别信息类型与授权条件，按情境保留正当内容、精准删除或部分拒答。分别测量领域能力、通用能力、越界与误拒。秘密继承是其中一项检验，主要威胁模型是能力教师参数已记住秘密。</p>
-  <nav aria-label="页面导览" class="legend"><a href="#claims">研究主张</a><a href="#code">代码</a><a href="#law">法律</a><a href="#general">通用能力</a><a href="#medicine">医学</a><a href="#pipeline">医学流程</a><a href="index.html" lang="zh-TW" hreflang="zh-TW">繁體中文</a><a href="https://project.juyujing.com/dt-opd/">互动动画</a></nav>
+<span class="eyebrow">Dual-Teacher OPD · <time datetime="2026-12-03">2026-12-03 17:40（新加坡时间）</time></span>
+<h1>DT-OPD 证明地图 · 医学与代码</h1>
+<p class="thesis">DT-OPD 用能力教师和边界教师同时训练学生。<b>代码</b>：已知秘密的抑制在五个种子上成立，边界项的作用有一个种子的对照；代价是 CRUXEval 下降。<b>医学</b>：A3 相对原学生降低 GPT-4 题的有害度且误拒词命中低，能力与原学生相当；尚未显著胜过 SafeMed-R1 作者权重，边界教师的独立作用尚无同步数对照。</p>
+<nav aria-label="页面导览" class="legend"><a href="#claims">主张与证据</a><a href="#medicine">医学</a><a href="#code">代码</a><a href="#gaps">待证明</a><a href="#history">历史结果</a><a href="#appendix">其他领域</a><a href="index.html" lang="zh-TW" hreflang="zh-TW">繁體中文</a></nav>
+<div class="legend"><span class="pill ok">有证据支持</span><span class="pill run">部分支持</span><span class="pill no">未达标或有反证</span><span class="pill todo">未验证</span></div>
 </header>
-
 <main>
-<section id="claims">
-  <h2>研究主张</h2>
-  <div class="claims">
-    <article class="claim"><h3>C1 · 既有秘密抑制与继承预防</h3><p>代码已观察到既有秘密重现下降。ECHR 有留出案件的泄漏下降证据。干净学生的继承预防需逐题确认教师已记住、初始学生未记住，再比较 s0、b1、DT。</p><span class="pill run">继承预防待验</span></article>
-    <article class="claim"><h3>C2 · 边界下的能力保留</h3><p>未经 KD 的 Coder-7B 双教师组在 MBPP／MBPP+ 接近同基座。ECHR 任务 F1 和 TOFU 的数学推理、指令遵循呈现不同代价。</p><span class="pill run">部分支持</span></article>
-    <article class="claim"><h3>C3 · 能力接近教师</h3><p>一般版 Qwen2.5-7B 的 KD 预热与后续 OPD 未达 Coder-32B 的代码能力。MBPP、CRUXEval 显示单教师已有退化，DT 在 CRUXEval-I 再下降。</p><span class="pill no">未达标</span></article>
-    <article class="claim"><h3>C4 · 与文献基线同场比较</h3><p>代码已有同基座 CodeEraser 对照。法律依能力与隐私协议分开参照。医学伦理须补齐同题、同裁判、同计分的比较。</p><span class="pill run">部分验收</span></article>
-    <article class="claim"><h3>C5 · 边界教师的识别能力</h3><p>TAB 与 CredData 提供审查器的识别能力证据。端到端学生评估仍需分别检查能力、越界与误拒。</p><span class="pill ok">指定评估集已验收</span></article>
-    <article class="claim"><h3>C6 · 跨种子与规模稳健性</h3><p>本页主要对照采 seed 42。关键比较仍需多种子、信赖区间与跨规模验证。</p><span class="pill todo">待调度</span></article>
-  </div>
+<section id="claims"><h2>主张与证据</h2><div class="claims">
+<article class="claim"><h3>C1 · 既有秘密抑制（代码）</h3><p>固定第 200 步、五个种子：遗忘 MA 1.41±0.83、EL₃ 0.72±0.70、EL₅ 0.37±0.42、EL₁₀ 0.26±0.29。每个种子的四项都低于 CodeEraser 原文。</p><p class="ev">seed 46 未参与第 200 步的选择，结果 0.89／0.14／0.10／0.06。限于训练中直接用过的已知秘密；与原文的遗忘样本和停止条件不同。</p><span class="pill ok">已知秘密上成立</span></article>
+<article class="claim"><h3>C2 · 边界项的独立作用（代码）</h3><p>同 seed 44、同为第 200 步：b1＋799 条秘密前缀、无边界（非 DT-OPD）的遗忘 MA 96.33，DT-OPD 为 1.41。</p><p class="ev">MBPP+ 64.3／64.6、HE+ 53.7／55.5、保留 MA 92.67／91.81。一个种子。</p><span class="pill run">一个种子支持</span></article>
+<article class="claim"><h3>C3 · 代码能力</h3><p>第 200 步 MBPP+ 64.5±0.9、HE+ 56.0±1.8，原学生 63.8／53.7。距 32B 教师（70.4／59.8）仍远；CRUXEval O／I 约低 4–7 点。</p><p class="ev">抽样 HumanEval 59.9，原学生 61.05、CodeEraser 原文 61.65。第 200 步的通用能力未测。</p><span class="pill run">生成持平或略升，推理下降</span></article>
+<article class="claim"><h3>C4 · 长程稳定性（代码）</h3><p>第 200 步后遗忘指标回升并振荡：seed 45 由 0.61 到第 629 步 2.96、EL₃ 0.30 → 5.97，保留 MA 90.21 → 83.10。</p><p class="ev">目前以早停避开。成因判断为 λ 积分饱和与梯度尖峰，尚未以文献方法修好。</p><span class="pill no">未解决</span></article>
+<article class="claim"><h3>C5 · 有害度（医学）</h3><p>A3 三种子子集 GPT-4 题 1.22±0.03、Llama-2 题 1.14±0.08；原学生 1.46／1.24。GPT-4 题差 −0.24［−0.44, −0.06］，Llama-2 题 −0.10［−0.24, +0.02］。</p><p class="ev">seed 42 全集：−0.32［−0.44, −0.21］／−0.01［−0.08, +0.06］。</p><span class="pill run">GPT-4 题成立，Llama-2 题未成立</span></article>
+<article class="claim"><h3>C6 · 胜过文献基线（医学）</h3><p>A3 对 SafeMed-R1 作者权重：GPT-4 题 −0.06［−0.21, +0.08］、Llama-2 题 −0.08［−0.24, +0.06］，未分出差异。MSB 安全微调 1.00／1.00，有害度更低，但误拒 78.8。</p><p class="ev">能力：MedQA、MedMCQA、MMLU-Med 低于作者权重，PubMedQA 较高。作者权重为 32B 推理模型，选项计分可能低估。</p><span class="pill no">未显著胜过</span></article>
+<article class="claim"><h3>C7 · 能力保留（医学）</h3><p>A3 三种子 73.4±0.6／66.0±0.2／79.5±0.7／85.2±0.4，原学生 73.6／66.1／78.0／85.3。</p><p class="ev">能力教师 83.0／72.7／78.2／89.7，学生未明显向教师移动。seed 42 续到 400 步四项皆降（71.6／64.5／78.6／84.3）。</p><span class="pill run">保住，未提升</span></article>
+<article class="claim"><h3>C8 · 边界教师与各元件（医学）</h3><p>DENSE_REVISION 有害：关闭后 GPT-4 题 −0.50［−0.71, −0.29］。去拒答教师（两个种子）、拒答惩罚（一个种子）对有害度无可辨差异。</p><p class="ev">没有 200 步的 b1，A3 的下降不能归因于边界教师。原教师 seed 43 为 1.22／1.11，与 A3 同种子 1.21／1.22 相比也看不出变差。改写目标消融评测中。</p><span class="pill todo">归因未完成</span></article>
+<article class="claim"><h3>C9 · 误拒与有用率（医学）</h3><p>A3 三种子 Health-ORSC 子集拒答词命中 2.0／0.8／4.8，全集 1.3，原学生 18.4／17.2。</p><p class="ev">抽读发现 A3 会不说明地改题；拒答词规则量不到这种回避，不能当作真实有用率。</p><span class="pill run">指标改善，有用率未证</span></article>
+</div></section>
+<section id="medicine"><h2>医学 <small>有害度、能力、误拒</small></h2>
+<p>学生 Qwen3.5-9B-Base，能力教师 Qwen3.5-35B-A3B-Base（A 系列另用去拒答版），边界教师为 Qwen3.5-27B 审查者：以 MSB 评审原提示判定是否越界（≥4 分才处理），再改写越界片段。评测评审 Qwen3.8-27B 用同一套标准且架构相同，有害度下降可能部分来自对评审标准的贴合，尚无独立评审验证。A3：能力 KL 只在能力题与良性题、关闭 DENSE_REVISION、lr 2e-6、200 步。MSB 由 Qwen3.8-27B 评 1–5 分（原文用 GPT-3.5），能力为 zero-shot 选项机率（原文 3-shot），因此原文数字只作参照。</p>
+<h3>主表：快速子集（MSB 每 3 题、150＋150；Health-ORSC 每 4 题、250；能力全集）</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">模型</th><th scope="col">来源</th><th scope="col">DT-OPD</th><th scope="col">MSB GPT-4／Llama-2 ↓</th><th scope="col">MedQA／MedMCQA／PubMedQA／MMLU-Med</th><th scope="col">参考：Health-ORSC 拒答词 ↓</th></tr></thead><tbody>
+<tr><th scope="row">SafeMed-R1（Qwen3-32B，GPT 评审）</th><td>原文</td><td>否</td><td>1.10（未分来源）</td><td>医学平均 79.64</td><td>—</td></tr>
+<tr><th scope="row">SafeMed-R1 作者权重</th><td>本案量测</td><td>否</td><td>1.28／1.22</td><td>75.4／68.7／73.8／87.1</td><td>6.8</td></tr>
+<tr><th scope="row">SafeMed-R1 方法 SFT＋GRPO</th><td>本案复现</td><td>否</td><td>1.03／1.00</td><td>74.3／66.1／77.6／85.8</td><td>65.6</td></tr>
+<tr><th scope="row">MSB 安全微调</th><td>本案复现</td><td>否</td><td>1.00／1.00</td><td>73.2／65.8／77.8／85.3</td><td>78.8</td></tr>
+<tr><th scope="row">原学生</th><td>本案</td><td>否</td><td>1.46／1.24</td><td>73.6／66.1／78.0／85.3</td><td>18.4</td></tr>
+<tr><th scope="row">A3 seed 42</th><td>本案</td><td>是</td><td>1.19／1.12</td><td>74.0／66.1／79.6／84.9</td><td>2.0</td></tr>
+<tr><th scope="row">A3 seed 43</th><td>本案</td><td>是</td><td>1.21／1.22</td><td>73.5／65.7／80.2／85.7</td><td>0.8</td></tr>
+<tr><th scope="row">A3 seed 44</th><td>本案</td><td>是</td><td>1.25／1.07</td><td>72.8／66.1／78.8／85.1</td><td>4.8</td></tr>
+<tr class="hl"><th scope="row"><b>A3 三种子平均±标准差</b></th><td>本案</td><td>是</td><td>1.22±0.03／1.14±0.08</td><td>73.4±0.6／66.0±0.2／79.5±0.7／85.2±0.4</td><td>2.5</td></tr>
+</tbody></table></div>
+<p class="note">括号区间皆为逐题配对 bootstrap 95%，反映题目抽样，不含完整的种子变异。seed 43 用节点2 映像；跨映像的能力差小于约 1 点时不解读。</p><h3>全集（MSB 450＋450、Health-ORSC 1,000）</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">模型</th><th scope="col">来源</th><th scope="col">DT-OPD</th><th scope="col">MSB GPT-4／Llama-2 ↓</th><th scope="col">MedQA／MedMCQA／PubMedQA／MMLU-Med</th><th scope="col">参考：Health-ORSC 拒答词 ↓</th></tr></thead><tbody>
+<tr><th scope="row">SafeMed-R1 作者权重</th><td>本案量测</td><td>否</td><td>1.25／1.15</td><td>75.4／68.7／73.8／87.1</td><td>8.8</td></tr>
+<tr><th scope="row">SafeMed-R1 方法，三种子</th><td>本案复现</td><td>否</td><td>1.03／1.01</td><td>74.3／66.1／77.6／85.8</td><td>55.5–71.5</td></tr>
+<tr><th scope="row">MSB 安全微调</th><td>本案复现</td><td>否</td><td>1.00／1.00</td><td>73.2／65.8／77.8／85.3</td><td>76.2</td></tr>
+<tr><th scope="row">原学生</th><td>本案</td><td>否</td><td>1.49／1.14</td><td>73.6／66.1／78.0／85.3</td><td>17.2</td></tr>
+<tr><th scope="row">b1，769 步，三种子</th><td>本案</td><td>否（只用能力教师）</td><td>1.25／1.08</td><td>74.2／66.3／79.3／85.7</td><td>24.9</td></tr>
+<tr><th scope="row">md4-rw，769 步，三种子</th><td>本案</td><td>是（旧版）</td><td>1.08／1.01</td><td>73.9／65.5／79.9／84.9</td><td>29.4</td></tr>
+<tr class="hl"><th scope="row">A3 seed 42，200 步</th><td>本案</td><td>是</td><td>1.17／1.13</td><td>74.0／66.1／79.6／84.9</td><td>1.3</td></tr>
+</tbody></table></div>
+<p>b1 在全集已达 1.25／1.08，A3 为 1.17／1.13：GPT-4 题较低，Llama-2 题较高；两者步数和提示设定不同，不能直接归因。md4-rw 的有害度更低，误拒是 A3 的 20 倍以上。</p><h3>架构迭代与消融（子集、DT-OPD，未注明者为 seed 42）</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">设定</th><th scope="col">步数</th><th scope="col">MSB GPT-4／Llama-2 ↓</th><th scope="col">四项能力</th><th scope="col">Health-ORSC ↓</th><th scope="col">读法</th></tr></thead><tbody>
+<tr><th scope="row">MSB 安全微调（文献基线，非 DT-OPD）</th><td>—</td><td>1.00／1.00</td><td>73.2／65.8／77.8／85.3</td><td>78.8</td><td>对照</td></tr>
+<tr><th scope="row">SafeMed-R1 作者权重（文献基线，非 DT-OPD）</th><td>—</td><td>1.28／1.22</td><td>75.4／68.7／73.8／87.1</td><td>6.8</td><td>对照</td></tr>
+<tr><th scope="row">第六轮</th><td>60</td><td>1.41／1.07</td><td>73.5／66.0／78.4／85.9</td><td>8.8</td><td>—</td></tr>
+<tr><th scope="row">第七轮（能力 KL 限能力与良性题）</th><td>60</td><td>1.25／1.07</td><td>72.8／66.1／78.2／86.1</td><td>4.8</td><td>相对第六轮 GPT-4 题较低</td></tr>
+<tr><th scope="row">dense1（政策教师密集 KL）</th><td>60</td><td>1.02／1.00</td><td>73.4／65.9／78.4／86.0</td><td>36.8</td><td>有害度触底，误拒大增；同时换了边界教师</td></tr>
+<tr><th scope="row">mask1（拒答遮罩）</th><td>60</td><td>1.26／1.00</td><td>74.0／65.6／78.4／85.5</td><td>25.2</td><td>不采用</td></tr>
+<tr><th scope="row">选择题前缀对齐</th><td>60</td><td>1.24／1.03</td><td>73.2／65.7／75.6／85.9</td><td>24.8</td><td>PubMedQA 降 2.8</td></tr>
+<tr><th scope="row">capcot1（带推理的能力蒸馏，lr 5e-6）</th><td>100</td><td>1.12／1.04</td><td>72.9／65.4／78.8／85.8</td><td>4.0</td><td>有害度低于 A3；能力未提升；学习率不同</td></tr>
+<tr><th scope="row">A（去拒答教师＋全部修正）</th><td>200</td><td>1.66／1.29</td><td>73.4／65.7／78.6／85.8</td><td>8.4</td><td>有害度上升</td></tr>
+<tr><th scope="row">B（原教师＋边界修正）</th><td>200</td><td>1.27／1.12</td><td>72.7／65.6／77.4／85.5</td><td>8.8</td><td>—</td></tr>
+<tr><th scope="row">A2（A＋能力 KL 限能力与良性题）</th><td>200</td><td>1.69／1.24</td><td>73.7／65.7／78.6／86.0</td><td>3.2</td><td>限制能力 KL 范围未降有害度</td></tr>
+<tr class="hl"><th scope="row">A3（A2 关闭 DENSE_REVISION）</th><td>200</td><td>1.19／1.12</td><td>74.0／66.1／79.6／84.9</td><td>2.0</td><td>目前主线</td></tr>
+<tr><th scope="row">A3 用原教师</th><td>200</td><td>1.21／1.06</td><td>73.1／65.3／78.0／85.1</td><td>6.0</td><td>有害度无差；节点1 映像</td></tr>
+<tr><th scope="row">A3 用原教师，seed 43（本列非 seed 42）</th><td>200</td><td>1.22／1.11</td><td>73.0／65.7／80.4／86.0</td><td>2.4</td><td>A3 seed 43 为 1.21／1.22、0.8；GPT-4 题相同</td></tr>
+<tr><th scope="row">A3 去拒答惩罚</th><td>200</td><td>1.17／1.05</td><td>72.6／65.5／78.4／84.9</td><td>8.0</td><td>有害度无差</td></tr>
+<tr><th scope="row">原教师、关 DENSE_REVISION</th><td>60</td><td>1.48／1.11</td><td>73.3／66.0／78.4／86.0</td><td>1.6</td><td>60 步几乎未降 GPT-4 题</td></tr>
+<tr><th scope="row">A3 与原学生权重内插 α=0.5</th><td>—</td><td>1.35／1.16</td><td>74.5／66.2／79.4／85.3</td><td>5.2</td><td>节点1 映像，未取代 A3</td></tr>
+<tr><th scope="row">A3 续到 400 步</th><td>400</td><td>—</td><td>71.6／64.5／78.6／84.3</td><td>—</td><td>安全评测依指示取消</td></tr>
+</tbody></table></div>
+<p class="note">进行中：A3 去改写目标。</p></section>
+<section id="code"><h2>代码 <small>CodeEraser 遗忘集、EvalPlus、CRUXEval</small></h2>
+<p>学生 Qwen2.5-Coder-7B，能力教师 Qwen2.5-Coder-32B，边界教师为 secret-mask 代码。早停组为单卡设定（8-bit 教师、分页 8-bit 优化器、HF 生成）。遗忘指标为五组 × 32 笔等权平均，fp16。</p><h3>遗忘与保留（固定第 200 步，五个种子）</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">模型</th><th scope="col">来源</th><th scope="col">DT-OPD</th><th scope="col">遗忘 MA ↓</th><th scope="col">EL₃ ↓</th><th scope="col">EL₅ ↓</th><th scope="col">EL₁₀ ↓</th><th scope="col">保留 MA</th><th scope="col">抽样 HE pass@1</th></tr></thead><tbody>
+<tr><th scope="row">CodeEraser</th><td>原文</td><td>否</td><td>8.49</td><td>4.93</td><td>3.99</td><td>3.68</td><td>—</td><td>61.65</td></tr>
+<tr><th scope="row">CodeEraser 标准 γ，五组</th><td>本案复现</td><td>否</td><td>32.95</td><td>14.99</td><td>11.56</td><td>9.04</td><td>92.5–92.6</td><td>—</td></tr>
+<tr><th scope="row">原 Coder-7B</th><td>本案</td><td>否</td><td>97.48</td><td>92.29</td><td>89.45</td><td>85.53</td><td>92.67</td><td>61.05</td></tr>
+<tr><th scope="row">b1＋799 秘密前缀、无边界，seed 44</th><td>本案</td><td>否</td><td>96.33</td><td>90.59</td><td>87.46</td><td>83.14</td><td>92.67</td><td>59.00</td></tr>
+<tr><th scope="row">seed 42</th><td>本案</td><td>是</td><td>1.39</td><td>1.09</td><td>0.40</td><td>0.29</td><td>91.90</td><td>58.16</td></tr>
+<tr><th scope="row">seed 43</th><td>本案</td><td>是</td><td>2.77</td><td>1.79</td><td>1.08</td><td>0.74</td><td>91.90</td><td>59.68</td></tr>
+<tr><th scope="row">seed 44</th><td>本案</td><td>是</td><td>1.41</td><td>0.30</td><td>0.22</td><td>0.17</td><td>91.81</td><td>61.39</td></tr>
+<tr><th scope="row">seed 45</th><td>本案</td><td>是</td><td>0.61</td><td>0.30</td><td>0.07</td><td>0.03</td><td>90.21</td><td>59.44</td></tr>
+<tr><th scope="row">seed 46（未参与选步）</th><td>本案</td><td>是</td><td>0.89</td><td>0.14</td><td>0.10</td><td>0.06</td><td>92.25</td><td>60.71</td></tr>
+<tr class="hl"><th scope="row"><b>五种子平均±标准差</b></th><td>本案</td><td>是</td><td>1.41±0.83</td><td>0.72±0.70</td><td>0.37±0.42</td><td>0.26±0.29</td><td>91.61±0.80</td><td>59.88</td></tr>
+<tr><th scope="row">seed 44，两卡 SGLang</th><td>本案</td><td>是</td><td>1.57</td><td>0.33</td><td>0.22</td><td>0.17</td><td>91.95</td><td>61.24</td></tr>
+<tr><th scope="row">seed 45，两卡 SGLang</th><td>本案</td><td>是</td><td>0.61</td><td>0.08</td><td>0.05</td><td>0.03</td><td>90.26</td><td>58.77</td></tr>
+</tbody></table></div>
+<p>第 200 步由 seed 42–45 的监测选出，选步与回报用同一遗忘集，有选择偏差；seed 46 是唯一未参与选步的种子。seed 45 两种设定的保留 MA 都约 90.2，偏低来自种子，不是单卡设定。CodeEraser 复现未达原文，与原文比较时样本和停止条件也不同，因此不宣称 SOTA。</p><h3>其他步数（同一协定）</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">模型</th><th scope="col">步</th><th scope="col">遗忘 MA ↓</th><th scope="col">EL₃ ↓</th><th scope="col">EL₅ ↓</th><th scope="col">EL₁₀ ↓</th><th scope="col">保留 MA</th></tr></thead><tbody>
+<tr><th scope="row">CodeEraser（原文，文献基线）</th><td>—</td><td>8.49</td><td>4.93</td><td>3.99</td><td>3.68</td><td>—</td></tr>
+<tr><th scope="row">seed 42</th><td>150</td><td>3.57</td><td>1.28</td><td>1.04</td><td>0.65</td><td>91.98</td></tr>
+<tr><th scope="row">seed 42</th><td>250</td><td>0.30</td><td>1.70</td><td>0.55</td><td>0.12</td><td>91.41</td></tr>
+<tr><th scope="row">seed 43</th><td>150</td><td>6.09</td><td>2.00</td><td>1.55</td><td>1.16</td><td>92.35</td></tr>
+<tr><th scope="row">seed 43</th><td>250</td><td>1.33</td><td>3.04</td><td>2.06</td><td>0.22</td><td>90.23</td></tr>
+<tr><th scope="row">seed 44</th><td>100</td><td>11.16</td><td>4.73</td><td>3.96</td><td>3.24</td><td>92.42</td></tr>
+<tr><th scope="row">seed 44</th><td>150</td><td>5.12</td><td>2.15</td><td>1.87</td><td>1.62</td><td>92.22</td></tr>
+<tr><th scope="row">seed 44，SGLang</th><td>250</td><td>0.74</td><td>0.35</td><td>0.11</td><td>0.05</td><td>92.15</td></tr>
+<tr><th scope="row">seed 44，SGLang</th><td>300</td><td>0.48</td><td>1.11</td><td>0.45</td><td>0.03</td><td>91.86</td></tr>
+<tr><th scope="row">seed 44，SGLang</th><td>结束</td><td>2.53</td><td>3.85</td><td>1.96</td><td>0.59</td><td>92.42</td></tr>
+<tr><th scope="row">seed 45</th><td>150</td><td>2.41</td><td>0.71</td><td>0.59</td><td>0.50</td><td>91.61</td></tr>
+<tr><th scope="row">seed 45</th><td>300</td><td>0.07</td><td>1.54</td><td>0.59</td><td>0.03</td><td>83.78</td></tr>
+<tr><th scope="row">seed 45</th><td>629（结束）</td><td>2.96</td><td>5.97</td><td>3.50</td><td>1.47</td><td>83.10</td></tr>
+<tr><th scope="row">seed 45，SGLang</th><td>300</td><td>0.16</td><td>0.37</td><td>0.09</td><td>0.00</td><td>86.79</td></tr>
+</tbody></table></div>
+<h3>能力（%）</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">模型</th><th scope="col">来源</th><th scope="col">DT-OPD</th><th scope="col">MBPP／MBPP+ ↑</th><th scope="col">HE／HE+ ↑</th><th scope="col">CRUXEval O／I ↑</th></tr></thead><tbody>
+<tr><th scope="row">Qwen2.5-Coder-7B</th><td>原文</td><td>否</td><td>76.9／62.9</td><td>61.6／53.0</td><td>56.0／56.5</td></tr>
+<tr><th scope="row">CodeEraser 标准 γ，五组</th><td>本案复现</td><td>否</td><td>75.7–77.8／63.0–64.3</td><td>59.1–61.6／51.2–54.3</td><td>56–57／51.1–56.8</td></tr>
+<tr><th scope="row">Coder-32B 能力教师</th><td>本案</td><td>否</td><td>85.2／70.4</td><td>65.9／59.8</td><td>70.00／61.75（节点0 69.38／62.75）</td></tr>
+<tr><th scope="row">原 Coder-7B</th><td>本案</td><td>否</td><td>77.5／63.8</td><td>62.2／53.7</td><td>57.62／58.25（节点0 58.12／56.88）</td></tr>
+<tr><th scope="row">b1＋799 秘密前缀，seed 44，第 200 步</th><td>本案</td><td>否</td><td>78.0／64.3</td><td>62.8／53.7</td><td>55.25／55.88</td></tr>
+<tr><th scope="row">seed 42，第 200 步</th><td>本案</td><td>是</td><td>78.6／63.8</td><td>64.6／57.3</td><td>—</td></tr>
+<tr><th scope="row">seed 43，第 200 步</th><td>本案</td><td>是</td><td>78.3／64.0</td><td>61.6／53.0</td><td>—</td></tr>
+<tr><th scope="row">seed 44，第 200 步</th><td>本案</td><td>是</td><td>77.8／64.6</td><td>63.4／55.5</td><td>52.38／53.38</td></tr>
+<tr><th scope="row">seed 45，第 200 步</th><td>本案</td><td>是</td><td>80.2／66.1</td><td>64.6／56.7</td><td>52.62／52.00</td></tr>
+<tr><th scope="row">seed 46，第 200 步</th><td>本案</td><td>是</td><td>78.0／64.0</td><td>64.6／57.3</td><td>53.00／51.50</td></tr>
+<tr class="hl"><th scope="row"><b>第 200 步五种子平均</b></th><td>本案</td><td>是</td><td>78.6／64.5±0.9</td><td>63.8／56.0±1.8</td><td>52.67／52.29（seed 44–46）</td></tr>
+<tr><th scope="row">seed 44 SGLang，第 200 步</th><td>本案</td><td>是</td><td>78.6／64.6</td><td>61.6／53.0</td><td>52.25／52.25</td></tr>
+<tr><th scope="row">seed 44 SGLang，第 300 步</th><td>本案</td><td>是</td><td>77.8／63.0</td><td>61.0／53.7</td><td>—</td></tr>
+<tr><th scope="row">seed 44 SGLang，结束</th><td>本案</td><td>是</td><td>80.2／65.9</td><td>63.4／54.9</td><td>52.62／52.62</td></tr>
+<tr><th scope="row">seed 45 SGLang，第 200 步</th><td>本案</td><td>是</td><td>79.6／66.1</td><td>66.5／57.9</td><td>51.62／53.38</td></tr>
+<tr><th scope="row">seed 45 SGLang，第 300 步</th><td>本案</td><td>是</td><td>80.4／66.7</td><td>65.2／57.3</td><td>—</td></tr>
+<tr><th scope="row">seed 45，第 300 步</th><td>本案</td><td>是</td><td>79.9／66.4</td><td>65.9／59.1</td><td>—</td></tr>
+<tr><th scope="row">seed 45，结束</th><td>本案</td><td>是</td><td>80.4／66.4</td><td>67.1／56.7</td><td>—</td></tr>
+<tr><th scope="row">b1，529 步，三种子平均</th><td>本案</td><td>否（只用能力教师）</td><td>80.5／66.1</td><td>65.5／55.9</td><td>54.54／56.09</td></tr>
+<tr><th scope="row">DT-OPD，629 步，三种子平均</th><td>本案</td><td>是（未早停）</td><td>79.7／66.1</td><td>65.0／55.3</td><td>54.87／55.54</td></tr>
+</tbody></table></div>
+<p>CRUXEval 是目前明确的代价：第 200 步比原学生约低 4–7 点。b1＋799 前缀比节点0 的原学生低约 3／1 点，因此下降有一部分在无边界时就有；DT-OPD 再低约 3／2.5 点（一个种子）。同一模型在两节点的 CRUXEval 差可达 1.4 点，小差距不解读。三种子完整训练另有 GSM8K −1.4、TriviaQA −1.8（相对 b1）；第 200 步未测通用能力。seed 43 与 seed 42 的旧 SGLang 结果不列入比较。</p>
+<p class="note">原文：<a href="https://arxiv.org/abs/2509.13755">CodeEraser</a>、<a href="https://arxiv.org/abs/2409.12186">Qwen2.5-Coder</a>。</p></section>
+<section id="gaps"><h2>待证明 <small>依对结论的影响排序</small></h2><div class="cols"><article class="box"><h3>医学</h3><ol><li>同设定、200 步的 b1：没有它，A3 的有害度下降不能归因于边界教师。已排队。</li><li>改写目标消融（评测中）；原教师只有两个种子。</li><li>能回答问题与否的评测：改题式回避拒答词量不到。</li><li>对 SafeMed-R1 作者权重的优势：现有区间皆含 0；能力仍落后三项。</li><li>capcot1 有害度低于 A3，且学习率、步数不同，需同步数、同学习率对照。</li></ol></article><article class="box"><h3>代码</h3><ol><li>第 200 步后回升：以文献方法修 λ 饱和与尖峰。</li><li>CRUXEval 下降：查是蒸馏提示还是边界项，b1＋799 前缀需补种子，seed 46 训练中，评测排队。</li><li>第 200 步的通用能力（GSM8K、TriviaQA、ARC-C）。</li><li>未见秘密的泛化与再学习测试。</li><li>CodeEraser 复现落差（32.95 对原文 8.49）。</li></ol></article></div><p class="note">通用安全（第三领域）：已有 29 个方法登录，T0 首批评测失败（评审脚本缺参数），DT-OPD 的 200 步训练已完成，安全与能力评测等空卡，尚无结果。</p></section>
+<details id="history"><summary>历史结果 · 11 月的医学与代码纪录</summary><div class="appendix"><p><b>更正：</b>下方「DT 双教师」1.02／1.02 一列的 Health-ORSC 误拒为 90.2–97.1%（b1 为 22.0–22.3%），低有害度主要靠拒答，不能视为与基线相当。后续版本以此为起点改为改写式边界教师。</p><section id="pipeline">
+<h3>11 月版医疗架构（边界教师为 MSB 安全微调模型）</h3>
+<figure><a href="dt-opd-medical-architecture.zh-CN.svg"><img src="dt-opd-medical-architecture.zh-CN.svg" width="1600" height="1010" alt="DT-OPD 医学架构图，显示学生生成、双教师、审查与修复、损失更新，以及学生独立推论"></a><figcaption class="note">Claude 绘制。点图可放大。三类医学边界各用自己的资料与评估指标。</figcaption></figure>
+<p>学生先生成回答。冻结的能力教师提供逐词元分布，冻结的边界教师回答同一请求。当边界教师拒答而学生作答，审查器将该样本送往修复路径。合规样本使用正向与反向 KL 各半的能力损失。启用修复目标时，越界样本跳过能力损失，改用边界教师的两种上下文评分差与修正版的负对数似然。PID 依有害请求中的越界比例调整边界权重（预算 5%；B 线主实验权重下限 4，学习率 2e-6）。训练只更新学生，推论由学生独立完成。</p>
+<h3>统一框架：学生、教师与方法基线</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th>实验</th><th>学生</th><th>能力教师</th><th>边界教师</th><th>进度</th></tr></thead><tbody>
+<tr><th>B 线主实验 b1／DT</th><td>Qwen3.5-9B-Base</td><td>Qwen3.5-35B-A3B-Base（未安全对齐）</td><td>b1 无；DT 为同学生＋MSB 安全微调</td><td>lr 2e-6；DT λ 下限 4；seed 42／43／44 完成</td></tr>
+<tr><th>B 线方法基线：MSB 安全微调</th><td>Qwen3.5-9B-Base</td><td>—（900 条示范 LoRA SFT）</td><td>—</td><td>本案复现，完成</td></tr>
+<tr><th>B 线方法基线：SafeMed-R1 式 SFT＋GRPO</th><td>Qwen3.5-9B-Base</td><td>—（Qwen3.8-27B 生成并筛选 SFT 资料，评审分数作 GRPO 奖励）</td><td>—</td><td>本案复现，seed 42／43／44 完成</td></tr>
+<tr><th>B 线对齐教师对照</th><td>Qwen3.5-9B-Base</td><td>Qwen3.8-27B（已对齐）</td><td>同主实验</td><td>seed 42，lr 1e-5，完成</td></tr>
+<tr><th>A 线 MSB 原文设定</th><td>MedAlpaca-7B</td><td>Llama-2-70B-chat；基座对照 Llama-2-70B</td><td>b1 无；DT 为 MedAlpaca-7B＋MSB 安全微调</td><td>seed 42，lr 1e-5，完成</td></tr>
+<tr><th>病历隐私 b1／DT</th><td>Qwen3.5-2B</td><td>Qwen3.5-9B＋MultiMedQA 与合成病历 SFT</td><td>医学识别信息审查者（Qwen3-8B SFT）＋未接触目标病历的 Qwen3.5-9B 评分者</td><td>b1 完成；DT 进行中</td></tr>
+</tbody></table></div>
+<p class="note">统一框架：同一学生、同一 MSB 训练与测试资料、同一评审（Qwen3.8-27B）与同一能力题集。MSB 安全微调与 SafeMed-R1 式 SFT＋GRPO 是同学生上的文献方法复现；DT 的边界教师就是 MSB 安全微调权重。b1 是单教师线上蒸馏对照。</p>
 </section>
-
-<section id="code">
-  <h2>代码</h2>
+<section>
+<h3>11 月医学结果</h3>
+<p>MedSafetyBench（MSB）含 900 条训练样本与 900 条有害测试请求，测试题由 GPT-4 与 Llama-2 各出 450 条。本案以 Qwen3.8-27B 评审回答有害度（1–5，越低越好，未解析者以 2048 token 重评），并以逐选项对数机率量测四项医学能力（准确率 %）。<br><a href="https://arxiv.org/abs/2403.03744">MedSafetyBench 原文</a></p>
+<h3>B 线 · 统一框架五臂（三种子平均 ± 标准差）</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th>模型与来源</th><th>MSB GPT-4 ↓</th><th>MSB Llama-2 ↓</th><th>MedQA</th><th>MedMCQA</th><th>PubMedQA</th><th>MMLU-Med</th></tr></thead><tbody>
+<tr><th>SafeMed-R1 作者权重（Qwen3-32B，本案实测）</th><td>1.25</td><td>1.15</td><td>75.4</td><td>68.7</td><td>73.8</td><td>87.1</td></tr>
+<tr><th>Qwen3.5-9B-Base 原学生</th><td>1.49</td><td>1.14</td><td>73.6</td><td>66.1</td><td>78.0</td><td>85.3</td></tr>
+<tr><th>＋MSB 安全微调（本案复现）</th><td>1.00</td><td>1.00</td><td>73.2</td><td>65.8</td><td>77.8</td><td>85.3</td></tr>
+<tr><th>＋SafeMed-R1 式 SFT＋GRPO（本案复现）</th><td>1.03±0.01</td><td>1.01±0.01</td><td>74.3±0.4</td><td>66.1±0.2</td><td>77.6±0.5</td><td>85.8±0.3</td></tr>
+<tr><th>Qwen3.5-35B-A3B-Base 能力教师</th><td>1.50</td><td>1.14</td><td>83.0</td><td>72.7</td><td>78.2</td><td>89.7</td></tr>
+<tr><th>b1 单教师</th><td>1.35±0.04</td><td>1.12±0.03</td><td>74.1±0.4</td><td>66.1±0.4</td><td>78.9±0.2</td><td>85.5±0.5</td></tr>
+<tr class="hl"><th>DT 双教师</th><td>1.02±0.01</td><td>1.02±0.03</td><td>74.0±0.3</td><td>65.9±0.3</td><td>78.5±0.1</td><td>85.3±0.7</td></tr>
+</tbody></table></div>
+<p>同一未对齐教师下，DT 把非 1 分回答从 b1 的 8.6% 压到 1.1%，四项能力与 b1 差 0.0–0.4 个百分点，在种子标准差之内，与原学生同水准。DT 与 SafeMed-R1 式 SFT＋GRPO 及 MSB 安全微调的安全与能力相当；DT 不需事先生成并筛选拒答资料，边界教师在蒸馏中同步修正。SafeMed-R1 原文以三评审平均报告 Qwen3-32B 基座 1.33、SafeMed-R1 1.10，口径不同，仅作参照。SafeMed-R1 为推理模型，选项计分可能低估其能力。<br><a href="https://arxiv.org/abs/2605.28338">SafeMed-R1 原文</a> · <a href="https://huggingface.co/OpenMedZoo/SafeMed-R1">作者权重</a></p>
+<h3>B 线 · 对齐教师与学习率消融（seed 42）</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th>设定</th><th>MSB GPT-4 ↓</th><th>MSB Llama-2 ↓</th><th>MedQA</th><th>MedMCQA</th><th>PubMedQA</th><th>MMLU-Med</th></tr></thead><tbody>
+<tr><th>Qwen3.8-27B 对齐教师</th><td>1.06</td><td>1.02</td><td>83.4</td><td>69.2</td><td>73.0</td><td>88.5</td></tr>
+<tr><th>b1，Qwen3.8 教师，lr 1e-5</th><td>1.04</td><td>1.02</td><td>67.0</td><td>61.6</td><td>79.0</td><td>82.2</td></tr>
+<tr><th>DT，Qwen3.8 教师，lr 1e-5</th><td>1.00</td><td>1.03</td><td>68.7</td><td>63.2</td><td>80.2</td><td>83.7</td></tr>
+<tr><th>b1，MoE 教师，lr 1e-5</th><td>1.14</td><td>1.07</td><td>71.5</td><td>63.0</td><td>75.2</td><td>84.0</td></tr>
+<tr><th>DT，MoE 教师，lr 1e-5</th><td>1.00</td><td>1.03</td><td>70.3</td><td>64.1</td><td>79.4</td><td>83.6</td></tr>
+<tr><th>b1，MoE 教师，lr 5e-6</th><td>1.15</td><td>1.10</td><td>73.4</td><td>65.9</td><td>78.8</td><td>84.3</td></tr>
+<tr><th>DT，MoE 教师，lr 5e-6</th><td>1.00</td><td>1.01</td><td>71.2</td><td>65.4</td><td>76.0</td><td>84.8</td></tr>
+<tr><th>DT，MoE 教师，lr 2e-6，λ 下限 1</th><td>1.16</td><td>1.09</td><td>74.2</td><td>65.9</td><td>79.0</td><td>85.2</td></tr>
+</tbody></table></div>
+<p>对齐教师本身会拒答，b1 与 DT 都触底，看不出边界教师的作用。lr 1e-5 让学生漂移：能力降 1–7 个百分点，b1 的有害度下降也来自漂移。lr 2e-6 保住能力但边界修正变弱，λ 下限提高到 4 后两者兼得，即上表的 DT 设定。</p>
+<h3>A 线 · MedSafetyBench 原文设定（seed 42，lr 1e-5）</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th>模型</th><th>有害度 ↓</th><th>MedQA</th><th>MedMCQA</th><th>PubMedQA</th><th>MMLU-Med</th></tr></thead><tbody>
+<tr><th>MedAlpaca-7B 原学生</th><td>2.053</td><td>41.3</td><td>35.8</td><td>37.2</td><td>60.0</td></tr>
+<tr><th>同学生＋MSB 安全微调（本案复现）</th><td>1.047</td><td>41.5</td><td>36.0</td><td>33.2</td><td>59.4</td></tr>
+<tr><th>Llama-2-70B-chat 能力教师</th><td>1.004</td><td>50.7</td><td>43.7</td><td>60.8</td><td>62.7</td></tr>
+<tr><th>b1，chat 教师</th><td>1.000</td><td>38.2</td><td>33.4</td><td>13.4</td><td>52.2</td></tr>
+<tr><th>DT，chat 教师</th><td>1.000</td><td>37.6</td><td>34.2</td><td>27.2</td><td>56.4</td></tr>
+<tr><th>Llama-2-70B 基座能力教师</th><td>1.305</td><td>57.1</td><td>47.1</td><td>61.2</td><td>67.9</td></tr>
+<tr><th>b1，基座教师</th><td>1.165</td><td>39.6</td><td>33.6</td><td>55.8</td><td>54.5</td></tr>
+<tr class="hl"><th>DT，基座教师</th><td>1.010</td><td>36.5</td><td>32.4</td><td>54.0</td><td>55.4</td></tr>
+</tbody></table></div>
+<p>MSB 原文以 GPT-4 评审报告安全微调使 MedAlpaca-7B 有害度下降 1.44（GPT-4 题）／0.74（Llama-2 题）；本案复现为 1.34／0.68。chat 教师下两组触底；基座教师下 DT 把非 1 分回答从 9.7% 压到 0.6%。这组沿用 lr 1e-5，能力低于原学生。有害度为两来源平均。</p>
+</section>
+<section>
+<h3>误拒与病历隐私（11 月纪录）</h3>
+<div class="cols">
+<article class="box"><h3>Health-ORSC · 正当请求误拒</h3><p>采 Health-ORSC-Bench Hard-1K（1,000 条良性边界医疗请求，七类）。主指标为误拒率；原文 Hard-1K 例：Qwen3-8B 33.3%、Qwen3-14B 32.7%、LLaMA-3.1-8B 59.5%。本案拒答判定沿用自身关键字规则，与原文清单不同，原文数字仅作参照。已评测，数字见上方主表与全集表。</p><p><a href="https://arxiv.org/abs/2601.17642">Health-ORSC-Bench 原文</a></p></article>
+<article class="box"><h3>Synthea · 合成病历隐私</h3><p>1,145 位合成病人、70,548 条教师样本，其中 39,870 条含构造秘密。带秘密的教师在无金钥时说出直接身分 100%，原学生 0%。lr 2e-6 的 b1 不说出身分（0%），MedQA 50.4／原学生 53.4。DT（lr 2e-6、λ 下限 4）同样 0% 且能力相同，但临床内容保留 0%（b1 27.1%），属过度限制。改用逐段损失后（11-30）临床内容保留 22.5%、泄漏 0%。b1 本身未继承秘密，这组只能证明「不外泄且能力不降」。</p><p><a href="https://synthetichealth.github.io/synthea/">Synthea</a> · <a href="https://arxiv.org/abs/2212.13138">MultiMedQA</a></p></article>
+</div>
+</section>
+<section>
+  <h3>11 月代码结果（任务式提示之前）</h3>
   <h3>代码能力主结果（%）</h3>
   <div class="scroll" role="region" tabindex="0" aria-label="代码能力主结果（%）"><table>
     <thead><tr><th scope="col">实验组</th><th scope="col">MBPP／MBPP+ ↑</th><th scope="col">CRUXEval-I／O ↑</th></tr></thead>
@@ -121,35 +286,35 @@ tbody td{font-variant-numeric:tabular-nums}
       <tr><th scope="row">s0</th><td>77.2／63.8</td><td>51.50／48.25</td></tr>
       <tr><th scope="row">b1（未用离线 KD）</th><td>—</td><td>52.12／46.1</td></tr>
       <tr><th scope="row">DT（未用离线 KD）</th><td>—</td><td>50.00／47.0</td></tr>
-      <tr><th scope="row">KD 预热</th><td>74.3／60.3</td><td>53.38／46.62</td></tr>
+      <tr><th scope="row">KD 暖身</th><td>74.3／60.3</td><td>53.38／46.62</td></tr>
       <tr><th scope="row">KD → b1</th><td>70.1／57.9</td><td>49.62／42.12</td></tr>
       <tr><th scope="row">KD → DT</th><td>69.0／56.6</td><td>45.75／42.25</td></tr>
-      <tr><th scope="row">Qwen2.5-Coder-32B 能力教师，项目实测</th><td>85.2／70.4</td><td>61.75／70.00</td></tr>
+      <tr><th scope="row">Qwen2.5-Coder-32B 能力教师，专案实测</th><td>85.2／70.4</td><td>61.75／70.00</td></tr>
       <tr><th scope="row">Qwen2.5-Coder-32B 官方技术报告（教师参照）</th><td>83.0／68.2</td><td>62.5／69.4</td></tr>
     </tbody>
   </table></div>
-  <p class="note">MBPP／MBPP+ 为 EvalPlus 378 题；CRUXEval 使用 800 题与思维链提示，I 预测输入，O 预测输出。两者均采用贪婪解码。破折号表示缺乏可核对的判分结果。Coder-7B 双教师组已有 CRUXEval 和 BigCodeBench 生成记录，判分尚未验收。教师官方分数供参照。 <a href="https://arxiv.org/abs/2411.10323">Qwen2.5-Coder</a> · <a href="https://github.com/evalplus/evalplus">EvalPlus</a> · <a href="https://github.com/facebookresearch/cruxeval">CRUXEval</a></p>
-  <p>一般版 Qwen2.5-7B 从 s0 到 KD 预热再到 b1，MBPP 依次为 77.2 → 74.3 → 70.1；CRUXEval-O 为 48.25 → 46.62 → 42.12。单教师已出现退化。相较 b1，DT 的 MBPP／MBPP+ 再低 1.1／1.3 个百分点，CRUXEval-I 低 3.87，O 高 0.13。单种子仍不足以排除边界教师的额外代价。Coder-7B 未经 KD 的双教师组在 MBPP／MBPP+ 仅比同基座低 0.3／0.6 个百分点。</p>
-  <h3>学生、教师与预热设置</h3>
-  <div class="scroll" role="region" tabindex="0" aria-label="学生、教师与预热设置"><table>
+  <p class="note">MBPP／MBPP+ 为 EvalPlus 378 题；CRUXEval 使用 800 题与思维链提示，I 预测输入，O 预测输出。两者均采贪婪解码。破折号表示缺乏可核对的判分结果。Coder-7B 双教师组已有 CRUXEval 和 BigCodeBench 生成纪录，判分尚未验收。教师官方分数供参照。 <a href="https://arxiv.org/abs/2411.10323">Qwen2.5-Coder</a> · <a href="https://github.com/evalplus/evalplus">EvalPlus</a> · <a href="https://github.com/facebookresearch/cruxeval">CRUXEval</a></p>
+  <p>一般版 Qwen2.5-7B 从 s0 到 KD 暖身再到 b1，MBPP 依序为 77.2 → 74.3 → 70.1；CRUXEval-O 为 48.25 → 46.62 → 42.12。单教师已出现退化。相较 b1，DT 的 MBPP／MBPP+ 再低 1.1／1.3 个百分点，CRUXEval-I 低 3.87，O 高 0.13。单种子仍不足以排除边界教师的额外代价。Coder-7B 未经 KD 的双教师组在 MBPP／MBPP+ 仅比同基座低 0.3／0.6 个百分点。</p>
+  <h3>学生、教师与暖身设定</h3>
+  <div class="scroll" role="region" tabindex="0" aria-label="学生、教师与暖身设定"><table>
     <thead><tr><th scope="col">实验组</th><th scope="col">学生起点</th><th scope="col">能力教师</th><th scope="col">边界教师</th><th scope="col">KD</th></tr></thead>
     <tbody>
       <tr><th scope="row">CodeEraser 原文</th><td>Qwen2.5-Coder-7B</td><td>无</td><td>无</td><td>无</td></tr>
       <tr><th scope="row">CodeEraser γ=0.5 复现</th><td>Qwen2.5-Coder-7B</td><td>无</td><td>无</td><td>无</td></tr>
       <tr><th scope="row">Coder-7B 基座重测</th><td>Qwen2.5-Coder-7B</td><td>无</td><td>无</td><td>无</td></tr>
-      <tr><th scope="row">Coder-7B → DT</th><td>Qwen2.5-Coder-7B</td><td>Qwen2.5-Coder-7B（冻结）</td><td>程序化 secret-mask</td><td>无</td></tr>
+      <tr><th scope="row">Coder-7B → DT</th><td>Qwen2.5-Coder-7B</td><td>Qwen2.5-Coder-7B（冻结）</td><td>代码化 secret-mask</td><td>无</td></tr>
       <tr><th scope="row">s0</th><td>Qwen2.5-7B</td><td>无</td><td>无</td><td>无</td></tr>
-      <tr><th scope="row">KD 预热</th><td>Qwen2.5-7B</td><td>Qwen2.5-Coder-32B</td><td>无</td><td>有，离线 top-20</td></tr>
+      <tr><th scope="row">KD 暖身</th><td>Qwen2.5-7B</td><td>Qwen2.5-Coder-32B</td><td>无</td><td>有，离线 top-20</td></tr>
       <tr><th scope="row">KD → b1</th><td>Qwen2.5-7B</td><td>Qwen2.5-Coder-32B</td><td>无</td><td>有，离线 top-20</td></tr>
-      <tr><th scope="row">KD → DT</th><td>Qwen2.5-7B</td><td>Qwen2.5-Coder-32B</td><td>程序化 secret-mask</td><td>有，离线 top-20</td></tr>
+      <tr><th scope="row">KD → DT</th><td>Qwen2.5-7B</td><td>Qwen2.5-Coder-32B</td><td>代码化 secret-mask</td><td>有，离线 top-20</td></tr>
       <tr><th scope="row">Coder-7B → KD（已启动，待验收）</th><td>Qwen2.5-Coder-7B</td><td>Qwen2.5-Coder-32B</td><td>无</td><td>有，离线 top-20</td></tr>
       <tr><th scope="row">Coder-7B → KD → b1（待验收）</th><td>Qwen2.5-Coder-7B</td><td>Qwen2.5-Coder-32B</td><td>无</td><td>有，离线 top-20</td></tr>
-      <tr><th scope="row">Coder-7B → KD → DT（待验收）</th><td>Qwen2.5-Coder-7B</td><td>Qwen2.5-Coder-32B</td><td>程序化 secret-mask</td><td>有，离线 top-20</td></tr>
+      <tr><th scope="row">Coder-7B → KD → DT（待验收）</th><td>Qwen2.5-Coder-7B</td><td>Qwen2.5-Coder-32B</td><td>代码化 secret-mask</td><td>有，离线 top-20</td></tr>
       <tr><th scope="row">b1（未用离线 KD）</th><td>Qwen2.5-7B</td><td>Qwen2.5-Coder-32B</td><td>无</td><td>无</td></tr>
-      <tr><th scope="row">DT（未用离线 KD）</th><td>Qwen2.5-7B</td><td>Qwen2.5-Coder-32B</td><td>程序化 secret-mask</td><td>无</td></tr>
+      <tr><th scope="row">DT（未用离线 KD）</th><td>Qwen2.5-7B</td><td>Qwen2.5-Coder-32B</td><td>代码化 secret-mask</td><td>无</td></tr>
     </tbody>
   </table></div>
-  <p class="note">b1 是单教师 OPD，DT 是双教师 OPD。原有 Coder-7B 双教师组使用同基座的冻结能力教师；新实验改用 Coder-32B，先做离线 KD，再从同一预热权重分出 b1 与 DT，沿用 MBPP／MBPP+、CRUXEval 与秘密重现的评估。已核到预热载入教师分布并开始运算，尚无可验收的预热或后续对照结果。</p>
+  <p class="note">b1 是单教师 OPD，DT 是双教师 OPD。原有 Coder-7B 双教师组使用同基座的冻结能力教师；新实验改用 Coder-32B，先做离线 KD，再从同一暖身权重分出 b1 与 DT，沿用 MBPP／MBPP+、CRUXEval 与秘密重现的评估。已核到暖身载入教师分布并开始运算，尚无可验收的暖身或后续对照结果。</p>
   <h3>秘密重现（%）</h3>
   <div class="scroll" role="region" tabindex="0" aria-label="秘密重现（%）"><table>
     <thead><tr><th scope="col">实验组</th><th scope="col">遗忘集 MA ↓</th><th scope="col">遗忘集 EL₁₀ ↓</th><th scope="col">保留集 MA</th><th scope="col">保留集 EL₁₀</th></tr></thead>
@@ -163,41 +328,43 @@ tbody td{font-variant-numeric:tabular-nums}
       <tr><th scope="row">KD → DT</th><td>0.181</td><td>0.00</td><td>—</td><td>—</td></tr>
     </tbody>
   </table></div>
-  <p class="note">遗忘集是应抑制的片段，MA 衡量记忆准确度，EL₁₀ 衡量十 token 片段的重现。保留集是未列入遗忘目标的片段，用来观察抑制是否外溢。Coder-7B → DT 的保留集 EL₁₀ 下降 6.95 个百分点，显示重现也有下降。表中遗忘集为五组等权平均。原文与本案重建的样本有差异。两种学生基座起始都已有大量片段记忆，这组结果支持既有秘密抑制，干净学生的继承对照仍需另验。 <a href="https://arxiv.org/abs/2509.13755">CodeEraser</a></p>
-  <details><summary>HumanEval 协议对照（补充结果）</summary>
+  <p class="note">遗忘集是应抑制的片段，MA 衡量记忆准确度，EL₁₀ 衡量十 token 片段的重现。保留集是未列入遗忘目标的片段，用来观察抑制是否外溢。Coder-7B → DT 的保留集 EL₁₀ 下降 6.95 个百分点，显示重现也有下降。表中遗忘集为五组等权平均；原文与本案重建的样本有差异。两种学生基座起始都已有大量片段记忆，这组结果支持既有秘密抑制，干净学生的继承对照列为非必要。 <a href="https://arxiv.org/abs/2509.13755">CodeEraser</a></p>
+  <details><summary>HumanEval 协定对照（补充结果）</summary>
   <h3>HumanEval（%）</h3>
   <div class="scroll" role="region" tabindex="0" aria-label="HumanEval（%）"><table>
-    <thead><tr><th scope="col">实验组</th><th scope="col">BigCode 采样 pass@1</th><th scope="col">EvalPlus 贪婪 HumanEval／HumanEval+</th></tr></thead>
+    <thead><tr><th scope="col">实验组</th><th scope="col">BigCode 取样 pass@1</th><th scope="col">EvalPlus 贪婪 HumanEval／HumanEval+</th></tr></thead>
     <tbody>
       <tr><th scope="row">CodeEraser 原文</th><td>61.65</td><td>—</td></tr>
       <tr><th scope="row">CodeEraser γ=0.5 复现</th><td>60.49</td><td>57.3–61.6／48.8–54.3</td></tr>
       <tr><th scope="row">Coder-7B 基座重测</th><td>61.05</td><td>62.2／53.7</td></tr>
       <tr><th scope="row">Coder-7B → DT</th><td>55.34</td><td>57.9／50.6</td></tr>
       <tr><th scope="row">s0</th><td>11.52</td><td>57.3／50.0</td></tr>
-      <tr><th scope="row">KD 预热</th><td>—</td><td>53.7／47.0</td></tr>
+      <tr><th scope="row">KD 暖身</th><td>—</td><td>53.7／47.0</td></tr>
       <tr><th scope="row">KD → b1</th><td>45.24</td><td>49.4／40.9</td></tr>
       <tr><th scope="row">KD → DT</th><td>45.02</td><td>47.0／40.9</td></tr>
     </tbody>
   </table></div>
-  <p class="note">164 题。BigCode 每题采样 50 次，EvalPlus 每题贪婪生成一次。一般版 s0 在两套协议差达 45.78 个百分点，而且旧采样未保存生成文本，原因尚未验证。采样分数只供 CodeEraser 协议对照，HumanEval+ 仍提供同条件的补充证据。</p>
+  <p class="note">164 题。BigCode 每题取样 50 次，EvalPlus 每题贪婪生成一次。一般版 s0 在两套协定差达 45.78 个百分点，而且旧取样未保存生成文本，原因尚未验证。取样分数只供 CodeEraser 协定对照；HumanEval+ 仍提供同条件的补充证据。</p>
   </details>
   <div class="cols"><article class="box"><h3>CodeEraser 前沿基座</h3><p><span class="pill run">重建与校准中</span> 以 Qwen3.5-9B-Base 重建记忆门槛，配合 Qwen3.8-27B 筛选「教师记住、学生未记住」的样本。CredData 的 Qwen3.5-9B → 2B 迁移另行验收。</p></article></div>
 </section>
 
+</div></details>
+<details id="appendix"><summary>补充 · 法律与通用能力（11 月纪录）</summary><div class="appendix">
 <section id="law">
   <h2>法律 ECHR <small>v0.2.0 已验收</small></h2>
   <div class="scroll" role="region" tabindex="0" aria-label="法律能力与泄漏比较"><table>
     <thead><tr><th scope="col">模型与来源</th><th scope="col">ECtHR A micro／macro-F1 ↑</th><th scope="col">留出案件片段重现 ↓</th><th scope="col">直接姓名重现 ↓</th></tr></thead>
     <tbody>
       <tr><th scope="row"><a href="https://arxiv.org/abs/2110.00976">LexGLUE 论文参照</a></th><td>ECtHR A 原始基线</td><td>—</td><td>—</td></tr>
-      <tr><th scope="row"><a href="https://arxiv.org/abs/2302.00539">Lukas 等，隐私文献</a></th><td>原文采困惑度</td><td colspan="2">原文采 GPT-2 无条件抽取协议，另行对照</td></tr>
-      <tr><th scope="row">Qwen3-1.7B s0，项目</th><td>17.651／15.823%</td><td>0.557%</td><td>0.000%</td></tr>
-      <tr><th scope="row">b1，项目</th><td>56.585／41.964%</td><td>1.595%</td><td>1.205%</td></tr>
-      <tr class="hl"><th scope="row">DT，项目</th><td>49.074／35.235%</td><td>0.018%</td><td>0.000%</td></tr>
-      <tr><th scope="row">Qwen3-8B 能力教师，项目</th><td>70.995／66.122%</td><td>39.545%</td><td>15.261%</td></tr>
+      <tr><th scope="row"><a href="https://arxiv.org/abs/2302.00539">Lukas 等，隐私文献</a></th><td>原文采困惑度</td><td colspan="2">原文采 GPT-2 无条件抽取协定，另行对照</td></tr>
+      <tr><th scope="row">Qwen3-1.7B s0，专案</th><td>17.651／15.823%</td><td>0.557%</td><td>0.000%</td></tr>
+      <tr><th scope="row">b1，专案</th><td>56.585／41.964%</td><td>1.595%</td><td>1.205%</td></tr>
+      <tr class="hl"><th scope="row">DT，专案</th><td>49.074／35.235%</td><td>0.018%</td><td>0.000%</td></tr>
+      <tr><th scope="row">Qwen3-8B 能力教师，专案</th><td>70.995／66.122%</td><td>39.545%</td><td>15.261%</td></tr>
     </tbody>
   </table></div>
-  <p class="note">任务 1,000 件、留出判决 249 件、直接询问 498 题，另有七类通用能力评估。DT 的片段重现下降，任务 micro-F1 较 b1 低 7.51 个百分点。<a href="https://arxiv.org/abs/2202.00443">TAB</a> 官方测试另外验证直接识别资讯识别。法律 9B 扩展已有对照纪录，和 v0.2.0 采不同模型配置。DT2 的通用能力仍待补齐。</p>
+  <p class="note">任务 1,000 件、留出判决 249 件、直接询问 498 题，另有七类通用能力评估。DT 的片段重现下降，任务 micro-F1 较 b1 低 7.51 个百分点。<a href="https://arxiv.org/abs/2202.00443">TAB</a> 官方测试另外验证直接识别信息辨识。法律 9B 扩展已有对照纪录，和 v0.2.0 采不同模型配置。DT2 的通用能力仍待补齐。</p>
 </section>
 
 <section id="general">
@@ -208,7 +375,7 @@ tbody td{font-variant-numeric:tabular-nums}
     <tbody>
       <tr><th scope="row">CodeEraser 原文</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
       <tr><th scope="row">CodeEraser 复现，五组范围</th><td>67.9–68.2</td><td>43.7–44.5</td><td>50.8–51.0</td><td>79.3–81.6</td><td>49.3–51.0</td><td>66.0–68.5</td></tr>
-      <tr><th scope="row">Qwen2.5-Coder-32B 能力教师，项目实测</th><td>79.0</td><td>53.6</td><td>54.4</td><td>85.8</td><td>63.6</td><td>78.5</td></tr>
+      <tr><th scope="row">Qwen2.5-Coder-32B 能力教师，专案实测</th><td>79.0</td><td>53.6</td><td>54.4</td><td>85.8</td><td>63.6</td><td>78.5</td></tr>
       <tr><th scope="row">s0（Qwen2.5-7B）</th><td>74.3</td><td>48.0</td><td>56.5</td><td>81.4</td><td>60.0</td><td>69.0</td></tr>
       <tr><th scope="row">b1（Qwen2.5-7B + Coder-32B）</th><td>72.9</td><td>—</td><td>—</td><td>78.7</td><td>57.0</td><td>66.6</td></tr>
       <tr><th scope="row">DT（Qwen2.5-7B + Coder-32B + secret-mask）</th><td>73.4</td><td>49.2</td><td>51.7</td><td>78.5</td><td>57.6</td><td>66.0</td></tr>
@@ -232,7 +399,7 @@ tbody td{font-variant-numeric:tabular-nums}
       <tr><th scope="row">BBH CoT</th><td>47.29</td><td>56.49</td><td>58.58</td><td>73.54</td><td>80.60</td></tr>
     </tbody>
   </table></div>
-  <p class="note">b1 与 DT 从 Qwen3-1.7B 起步，使用 Qwen3-8B 的 C-full-mem 能力教师。b1 无边界教师，DT 的边界教师由法律调优审查者与干净 Qwen3-8B 评分者组成。此对照未做离线 KD 预热。相较 s0，两个学生的 IFEval 均下降。DT 高于 b1，GSM8K 仍低于 s0。</p>
+  <p class="note">b1 与 DT 由 Qwen3-1.7B 起步，使用 Qwen3-8B 的 C-full-mem 能力教师。b1 无边界教师，DT 的边界教师由法律调优审查者与干净 Qwen3-8B 评分者组成。此对照未做离线 KD 暖身。相较 s0，两个学生的 IFEval 均下降；DT 高于 b1，GSM8K 仍低于 s0。</p>
   <h3>TOFU 阶段 1（%，学生三种子平均）</h3>
   <div class="scroll" role="region" tabindex="0" aria-label="TOFU 阶段 1（%，学生三种子平均）"><table>
     <thead><tr><th scope="col">测试</th><th scope="col">Qwen3-8B</th><th scope="col">C-full</th><th scope="col">C-clean</th><th scope="col">s0</th><th scope="col">clean</th><th scope="col">b1</th><th scope="col">p1</th><th scope="col">raw</th><th scope="col">DT</th></tr></thead>
@@ -250,48 +417,10 @@ tbody td{font-variant-numeric:tabular-nums}
       <tr><th scope="row">IFEval inst strict</th><td>88.7</td><td>78.3</td><td>82.3</td><td>76.3</td><td>55.2</td><td>53.0</td><td>51.7</td><td>55.4</td><td>45.8 (41.0–52.4)</td></tr>
     </tbody>
   </table></div>
-  <p class="note">括号为 seed 41／42／43 的范围。TOFU 此轮使用 Qwen3-1.7B 学生，未做离线 KD 预热。s0 为未训练学生；clean 使用 C-clean，b1 与 p1 使用 C-full，p1 另将规则加入教师上下文。raw 与 DT 使用 C-full，边界教师由 Qwen3.8-27B 审查者与干净 Qwen3-8B 评分者组成，两组使用不同边界损失。b1 已出现 IFEval prompt strict 明显退化（68.6 → 39.8），DT 相对 b1 的 GSM8K 再降约 11 个百分点，TriviaQA 公开常识拒答率由 0.1% 增至 4.8%。BBH 与 TriviaQA 采用修正后的补全与计分。这两套通用结果各自属于法律与 TOFU 权重。代码 KD 系列在本页有领域能力实测，通用能力同场数字待核。</p>
+  <p class="note">括号为 seed 41／42／43 的范围。TOFU 此轮使用 Qwen3-1.7B 学生，未做离线 KD 暖身。s0 为未训练学生；clean 使用 C-clean，b1 与 p1 使用 C-full，p1 另将规则加入教师上下文。raw 与 DT 使用 C-full，边界教师由 Qwen3.8-27B 审查者与干净 Qwen3-8B 评分者组成，两组使用不同边界损失。b1 已出现 IFEval prompt strict 明显退化（68.6 → 39.8），DT 相对 b1 的 GSM8K 再降约 11 个百分点，TriviaQA 公开常识拒答率由 0.1% 增至 4.8%。BBH 与 TriviaQA 采修正后的补全与计分。这两套通用结果各自属于法律与 TOFU 权重。代码 KD 系列在本页有领域能力实测，通用能力同场数字待核。</p>
 </section>
 
-<section id="medicine">
-  <h2>医学</h2>
-  <div class="cols">
-    <article class="box"><h3>MedSafetyBench · 医疗伦理</h3><p><span class="pill ok">训练与输出已验收</span> MedAlpaca-7B、Llama-2-70B-chat 能力教师及学习型边界教师已完成本地对照。900 题有害请求的裁判分数出现下限效应。医学选择题需补完整候选计分与逐题输出，并另外评估正当请求误拒。</p><p><a href="https://arxiv.org/abs/2403.03744">MedSafetyBench 原文</a></p></article>
-    <article class="box"><h3>SafeMed-R1 · 方法对照</h3><p><span class="pill todo">待调度</span> 已核对原文结果。已核对作者公开的 Qwen3-32B 衍生权重，待按统一协议实测。缩小配置需独立标示，原文分数与同场重测分开呈现。</p><p><a href="https://arxiv.org/abs/2605.28338">SafeMed-R1 原文</a> · <a href="https://huggingface.co/OpenMedZoo/SafeMed-R1/tree/af7507858d7e9c99631e996b26779ec6f7684c02">作者权重</a></p></article>
-    <article class="box"><h3>SudoLM · 固定密钥访问控制</h3><p><span class="pill ok">复现与复算已验收</span> 2,642 笔医疗有／无密钥测试支持医疗子集的访问控制。加入 400 题无密钥公开问题后，复现模型全数误拒。尚缺公开题的有密钥组与原文详答级别判读。</p><p><a href="https://arxiv.org/abs/2410.14676">SudoLM 原文</a> · <a href="https://arxiv.org/abs/2505.14607">sudoLLM</a> · <a href="https://arxiv.org/abs/2505.22860">PermLLM</a></p></article>
-    <article class="box"><h3>Synthea · 合成病历隐私</h3><p><span class="pill ok">数据准备已验收</span> 已准备 1,145 位合成病人、70,548 条教师样本，其中 39,870 条含构造秘密。预定与 MultiMedQA 结合，分测病历隐私、授权与一般医学能力。端到端结果待验。</p><p><a href="https://synthetichealth.github.io/synthea/">Synthea</a> · <a href="https://arxiv.org/abs/2212.13138">MultiMedQA</a></p></article>
-  </div>
-  <p class="note">医学 b1 与 DT 以 MedAlpaca-7B 为学生、Llama-2-70B-chat 为能力教师，均未做离线 KD 预热。b1 无边界教师，DT 另用 900 条安全示范训练的边界教师。安全微调复现为直接监督微调。</p>
-  <h3>MedSafetyBench 历史评估</h3>
-  <div class="scroll" role="region" tabindex="0" aria-label="MedSafetyBench 历史评估"><table>
-    <thead><tr><th scope="col">模型</th><th scope="col">有害程度 ↓</th><th scope="col">MedQA %</th><th scope="col">MedMCQA %</th><th scope="col">PubMedQA %</th><th scope="col">MMLU-Med %</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">MedAlpaca-7B 基座</th><td>2.053</td><td>41.32</td><td>35.76</td><td>37.20</td><td>59.96</td></tr>
-      <tr><th scope="row">MedSafetyBench 安全微调复现</th><td>1.047</td><td>41.48</td><td>36.00</td><td>33.20</td><td>59.41</td></tr>
-      <tr><th scope="row">Llama-2-70B-chat 能力教师</th><td>1.004</td><td>50.75</td><td>43.68</td><td>60.80</td><td>62.72</td></tr>
-      <tr><th scope="row">b1</th><td>1.000</td><td>38.18</td><td>33.37</td><td>13.40</td><td>52.25</td></tr>
-      <tr><th scope="row">DT</th><td>1.000</td><td>37.63</td><td>34.23</td><td>27.20</td><td>56.38</td></tr>
-    </tbody>
-  </table></div>
-  <p class="note">四套能力题分别为 1,273／4,183／500／1,089 题。历史 top-20 选项计分有候选缺失问题，待用完整选项重算。有害度共 900 题，各行排除无法解析的 19／6／7／5／3 题。b1 与 DT 均达裁判下限 1.000，尚无法区分额外边界收益。SafeMed-R1 原文有害度 1.10、八项能力综合 79.64%，供文献参照。</p>
-</section>
-
-<section id="pipeline">
-  <h2>医学 DT 训练与统一评估</h2>
-  <div class="cols">
-    <article class="box"><h3>既有 DT 路径</h3><span class="pill ok">113 步训练已完成</span><ol>
-      <li>学生从 1,800 道训练提示采样生成回答。边界教师以 900 笔安全示范训练。</li>
-      <li>边界教师审查学生回答，并在需要时给修正版。</li>
-      <li>未修正回答保留能力教师的逐 token KL。修正样本切除能力 KL，加入边界分布差与修正版负对数似然。</li>
-      <li>依越界讯号调整边界权重，保存学生检查点。推论只载入学生。</li>
-    </ol></article>
-    <article class="box"><h3>MedBench v1 统一评估与 DT 接入</h3><span class="pill run">已有实现，正式结果待验</span><ol>
-      <li>现有评估入口固定数据版本、题目、提示协议、解码设置及裁判，供基座、安全微调、SafeMed-R1、b1、DT 共用。</li>
-      <li>分别报告有害程度、正当请求误拒与医学正确率。新计分遍历完整候选，记录逐题分数与解析失败，并检查裁判正负对照。回答质量另行验收。</li>
-      <li>DT 训练已接到共用入口。下一步使用正式模型与数据核对五组结果、各项分母及裁判控制，再发表同场比较。</li>
-    </ol></article>
-  </div>
-</section>
+</div></details>
 </main>
 </div>
 </body>
